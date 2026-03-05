@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>School Planner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="panel form-panel">
+      <h1>School Planner</h1>
+      <p class="subtitle">Plan classes, color-code them, and get alarms on time.</p>
+
+      <form id="planner-form" autocomplete="off">
+        <label>
+          Class name
+          <input id="class-name" name="className" type="text" maxlength="60" required />
+        </label>
+
+        <label>
+          Day
+          <select id="day" name="day" required>
+            <option value="Monday">Monday</option>
+            <option value="Tuesday">Tuesday</option>
+            <option value="Wednesday">Wednesday</option>
+            <option value="Thursday">Thursday</option>
+            <option value="Friday">Friday</option>
+            <option value="Saturday">Saturday</option>
+            <option value="Sunday">Sunday</option>
+          </select>
+        </label>
+
+        <label>
+          Start time
+          <input id="start-time" name="startTime" type="time" required />
+        </label>
+
+        <label>
+          End time
+          <input id="end-time" name="endTime" type="time" required />
+        </label>
+
+        <label>
+          Alarm minutes before class
+          <input id="alarm-offset" name="alarmOffset" type="number" min="0" max="120" value="10" required />
+        </label>
+
+        <fieldset class="palette-fieldset">
+          <legend>Class color (7 options)</legend>
+          <div id="palette" class="palette"></div>
+        </fieldset>
+
+        <button type="submit">Add Class</button>
+      </form>
+    </section>
+
+    <section class="panel schedule-panel">
+      <div class="schedule-header">
+        <h2>Weekly Schedule</h2>
+        <button id="enable-alerts" type="button">Enable Notification Permission</button>
+      </div>
+      <p class="hint">Alarms trigger while this planner tab is open.</p>
+      <div id="schedule" class="schedule"></div>
+    </section>
+  </main>
+
+  <template id="entry-template">
+    <article class="entry">
+      <header>
+        <h3 class="entry-title"></h3>
+        <button class="delete-btn" type="button">Delete</button>
+      </header>
+      <p class="entry-time"></p>
+      <p class="entry-alarm"></p>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
