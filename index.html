@@ -11,6 +11,13 @@
     <section class="panel form-panel">
       <h1>School Planner</h1>
       <p class="subtitle">Plan classes, color-code them, and get alarms on time.</p>
+      <div class="theme-toggle-row">
+        <span>Dark Mode</span>
+        <label class="theme-switch" for="theme-switch">
+          <input id="theme-switch" type="checkbox" />
+          <span class="theme-slider"></span>
+        </label>
+      </div>
 
       <form id="planner-form" autocomplete="off">
         <label>
@@ -60,8 +67,100 @@
         <h2>Weekly Schedule</h2>
         <button id="enable-alerts" type="button">Enable Notification Permission</button>
       </div>
-      <p class="hint">Alarms trigger while this planner tab is open.</p>
+      <p class="hint">Alarms ring until class end time or until you turn them off.</p>
+      <section class="active-alarms">
+        <h3>Active Alarms</h3>
+        <div id="active-alarms-list" class="active-alarms-list">
+          <p class="empty-state">No active alarms right now.</p>
+        </div>
+      </section>
+      <aside class="mini-calendar" aria-label="Mini calendar">
+        <div class="mini-calendar-header">
+          <button id="calendar-prev" type="button" class="mini-nav-btn" aria-label="Previous month">&lt;</button>
+          <h3 id="calendar-month-label">Month Year</h3>
+          <button id="calendar-next" type="button" class="mini-nav-btn" aria-label="Next month">&gt;</button>
+        </div>
+        <div class="mini-weekdays">
+          <span>Su</span>
+          <span>Mo</span>
+          <span>Tu</span>
+          <span>We</span>
+          <span>Th</span>
+          <span>Fr</span>
+          <span>Sa</span>
+        </div>
+        <div id="mini-calendar-grid" class="mini-calendar-grid"></div>
+      </aside>
       <div id="schedule" class="schedule"></div>
+    </section>
+
+    <section class="panel canvas-panel">
+      <h2>Canvas Assignments</h2>
+      <p class="hint">Late work appears here. Work due this week appears in the weekly agenda.</p>
+      <p class="hint">Run this app with <code>node server.js</code> and open <code>http://localhost:5500</code>.</p>
+      <form id="canvas-form" autocomplete="off">
+        <label>
+          Canvas domain
+          <input id="canvas-domain" name="canvasDomain" type="url" placeholder="https://yourschool.instructure.com" required />
+        </label>
+        <label>
+          Canvas API token
+          <input id="canvas-token" name="canvasToken" type="password" placeholder="Paste token" required />
+        </label>
+        <div class="row-actions">
+          <button id="sync-canvas" type="submit">Sync Assignments</button>
+          <button id="clear-assignments" type="button" class="secondary">Clear Imported Assignments</button>
+        </div>
+      </form>
+      <label>
+        Or import Canvas calendar file (.ics)
+        <input id="canvas-ics" type="file" accept=".ics,text/calendar" />
+      </label>
+      <div class="assignment-tabs" role="tablist" aria-label="Canvas assignment tabs">
+        <button id="tab-active" type="button" class="tab-btn active" data-tab="active">Late Work</button>
+        <button id="tab-completed" type="button" class="tab-btn" data-tab="completed">Completed</button>
+      </div>
+      <p id="canvas-status" class="hint"></p>
+      <div id="assignment-list" class="assignment-list"></div>
+    </section>
+
+    <section class="panel gpa-panel">
+      <h2>GPA Estimator</h2>
+      <p class="hint">Estimate how a new class grade affects your cumulative GPA.</p>
+      <form id="gpa-form" autocomplete="off">
+        <label>
+          Current GPA
+          <input id="current-gpa" type="number" min="0" max="4" step="0.01" value="3.50" required />
+        </label>
+        <label>
+          Honors/AP Bonus
+          <select id="class-bonus" required>
+            <option value="0">None (0.0)</option>
+            <option value="0.5">Honors (+0.5)</option>
+            <option value="1">AP (+1.0)</option>
+          </select>
+        </label>
+        <label>
+          Grade In Class
+          <select id="new-class-grade" required>
+            <option value="4.0">A</option>
+            <option value="3.7">A-</option>
+            <option value="3.3">B+</option>
+            <option value="3.0">B</option>
+            <option value="2.7">B-</option>
+            <option value="2.3">C+</option>
+            <option value="2.0">C</option>
+            <option value="1.7">C-</option>
+            <option value="1.3">D+</option>
+            <option value="1.0">D</option>
+            <option value="0.0">F</option>
+          </select>
+        </label>
+        <button id="calculate-gpa" type="submit">Calculate One-Class Impact</button>
+      </form>
+      <div id="gpa-result" class="gpa-result">
+        <p class="empty-state">Enter values to calculate your updated GPA.</p>
+      </div>
     </section>
   </main>
 
